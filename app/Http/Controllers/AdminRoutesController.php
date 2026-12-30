@@ -122,4 +122,8 @@ class AdminRoutesController extends Controller
         return view($request->ajax() ? 'admin.partials.audit-log-results' : 'admin.audit-logs', compact('logs'));
     }
 
+    public function documentation() {
+        return view('admin.documentation');
+    }
+
 }

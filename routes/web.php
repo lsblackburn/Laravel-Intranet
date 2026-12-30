@@ -55,6 +55,8 @@ Route::middleware(['auth', '2fa.remember'])->group(function () {
 });
 
 Route::middleware(['auth', '2fa.remember', 'role:admin'])->group(function () {
+    Route::get('/documentation', [AdminRoutesController::class, 'documentation'])->name('admin.documentation');
+
     Route::get('/admin/leave-requests', [AdminRoutesController::class, 'leaveRequests'])->name('admin.leave-requests');
     Route::get('/admin/users', [AdminRoutesController::class, 'users'])->name('admin.users');
     Route::get('/admin/users/edit/{user}', [AdminRoutesController::class, 'editUser'])->name('admin.users.edit');
